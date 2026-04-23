@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet City Landscapes — Crew Member Application Funnel</title>
+<style>
+  :root {
+    --green-900: #1f3d2b;
+    --green-700: #2f6a43;
+    --green-500: #4ea370;
+    --green-100: #e6f1ea;
+    --amber-500: #c98a2b;
+    --amber-100: #fbeccd;
+    --red-500: #b33a3a;
+    --red-100: #fbe2e2;
+    --ink: #1a1f1c;
+    --muted: #5b6b62;
+    --rule: #d9e1db;
+    --bg: #fafbfa;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+  .header {
+    border-bottom: 4px solid var(--green-700);
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+  }
+  .header .eyebrow {
+    color: var(--green-700);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 4px 0 0;
+    color: var(--green-900);
+  }
+  h2 {
+    font-size: 24px;
+    color: var(--green-900);
+    border-bottom: 2px solid var(--green-500);
+    padding-bottom: 6px;
+    margin-top: 48px;
+    margin-bottom: 16px;
+  }
+  h1[id^="stage"], h1:not(:first-of-type) {
+    background: var(--green-900);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 22px;
+    margin-top: 56px;
+    margin-bottom: 20px;
+    border-bottom: none;
+  }
+  h3 {
+    font-size: 18px;
+    margin-top: 28px;
+    margin-bottom: 8px;
+    color: var(--green-700);
+  }
+  p { margin: 10px 0; }
+  strong { color: var(--green-900); }
+  blockquote {
+    border-left: 4px solid var(--amber-500);
+    background: var(--amber-100);
+    margin: 18px 0;
+    padding: 12px 18px;
+    border-radius: 0 6px 6px 0;
+    color: #4a3610;
+  }
+  blockquote p { margin: 4px 0; }
+  code {
+    font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    background: #eef2ef;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--green-900);
+  }
+  pre {
+    background: #0f1a13;
+    color: #d7e8dc;
+    padding: 18px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    line-height: 1.4;
+  }
+  pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    font-size: 13px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 14px;
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  thead { background: var(--green-700); color: #fff; }
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  th { font-weight: 600; letter-spacing: 0.3px; }
+  tbody tr:nth-child(even) { background: #f5f8f6; }
+  tbody tr:last-child td { border-bottom: none; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 36px 0;
+  }
+  a { color: var(--green-700); }
+  .stage-badge {
+    display: inline-block;
+    background: var(--green-100);
+    color: var(--green-900);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  @media print {
+    body { background: #fff; }
+    .wrap { padding: 0; max-width: 100%; }
+    h1:not(:first-of-type) { break-before: page; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="eyebrow">Hiring Funnel — HubSpot Build Doc</div>
+      <h1>Sweet City Landscapes</h1>
+      <p style="color: var(--muted); margin-top: 4px;">Crew Member Application — two-stage funnel with automation</p>
+    </div>
+    <h1 id="sweet-city-landscapes-crew-member-application-funnel">Sweet City Landscapes — Crew Member Application Funnel</h1>
+<h2 id="two-stage-flow-with-hubspot-automation">Two-Stage Flow with HubSpot Automation</h2>
+<hr />
+<h2 id="funnel-overview">Funnel Overview</h2>
+<pre><code>  [Screener Form]  →  auto-DQ unqualified  →  Disqualified + polite email
+        │
+        └──  passes all knockouts  →  auto-email with link to full Application
+                                            │
+                                       [Full Application]
+                                      (resume + cover letter +
+                                       preferred-qualification scoring)
+                                            │
+                                            ├── Score ≥ threshold  →  &quot;Hot Lead&quot; tag + hiring manager alert
+                                            └── Score &lt; threshold  →  &quot;Review&quot; tag (human eyes only)
+</code></pre>
+<p><strong>Why two stages?</strong> A short screener up front maximizes applicant volume and filters out anyone who can't meet the non-negotiables. Only serious, qualified candidates invest the time in writing a cover letter and uploading a resume — which also signals effort. HubSpot automation does the heavy lifting so the hiring manager only sees candidates worth their time.</p>
+<hr />
+<h1 id="stage-1-screener-form-public">STAGE 1 — Screener Form (Public)</h1>
+<p><strong>Purpose:</strong> Capture basic contact info and confirm the applicant meets every required qualification. Every question is a hard knockout. Target completion time: under 2 minutes.</p>
+<h2 id="section-1a-contact-basics">Section 1A — Contact &amp; Basics</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Field Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>First Name</td>
+<td>Single-line text</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Last Name</td>
+<td>Single-line text</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Email</td>
+<td>Email</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mobile Phone</td>
+<td>Phone number</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>5</td>
+<td>City &amp; ZIP code</td>
+<td>Single-line text</td>
+<td>Required — confirms commute distance</td>
+</tr>
+<tr>
+<td>6</td>
+<td>How did you hear about us?</td>
+<td>Dropdown</td>
+<td>Indeed, Facebook/Instagram, Referral, Drove by a crew, Website, Other</td>
+</tr>
+<tr>
+<td>7</td>
+<td>If referred, who referred you?</td>
+<td>Single-line text</td>
+<td>Optional</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-1b-knockout-questions-required-qualifications">Section 1B — Knockout Questions (Required Qualifications)</h2>
+<blockquote>
+<p><strong>Automation rule:</strong> If the answer to ANY question below is the disqualifying option, the Screener workflow sets <code>Application Status = Disqualified</code>, sets <code>DQ Reason</code>, sends a polite rejection email, and does NOT send the application link.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Field Type</th>
+<th>DQ Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>Are you at least 18 years old?</td>
+<td>Yes / No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Are you legally authorized to work in the United States?</td>
+<td>Yes / No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Do you have a valid driver's license?</td>
+<td>Yes / No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Do you have reliable daily transportation to our shop each morning?</td>
+<td>Yes / No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Are you able to work outdoors in all weather conditions — heat, humidity, cold, and rain — throughout the full season?</td>
+<td>Yes / No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Are you physically able to lift 50+ lbs and perform repetitive physical labor for an 8+ hour workday?</td>
+<td>Yes / No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Our crews start at 7:00 AM and work until the day's route is complete. Are you available to work those hours Monday–Friday, with occasional Saturdays?</td>
+<td>Yes / No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Are you comfortable operating — or learning to operate — commercial landscaping equipment (mowers, string trimmers, blowers, edgers)?</td>
+<td>Yes / No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Will you follow all safety procedures and wear required PPE at all times on the job?</td>
+<td>Yes / No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Are you willing to take and pass a pre-employment drug screen and background check?</td>
+<td>Yes / No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Screener submission behavior:</strong>
+- <strong>All answers pass:</strong> thank-you page explains next step; automated email fires within 1 minute containing a unique link to the full application.
+- <strong>Any answer fails:</strong> thank-you page is neutral ("Thanks — we'll be in touch if there's a fit"). No application link is sent. Disqualification reason is logged internally.</p>
+<hr />
+<h1 id="stage-2-full-application-gated">STAGE 2 — Full Application (Gated)</h1>
+<p><strong>Purpose:</strong> Only sent to candidates who passed the screener. Collects the depth-of-experience signal that HubSpot will score and the documents a hiring manager needs to make a callback decision.</p>
+<p><strong>How to gate it:</strong> Create the application as a separate HubSpot form on a page that isn't linked from the public site. The Stage 1 automation emails a link that includes the contact's HubSpot token so the form auto-associates with their existing record — no duplicate contacts.</p>
+<h2 id="section-2a-documents">Section 2A — Documents</h2>
+<p><strong>18. Upload your resume</strong> <em>(File upload, required)</em>
+<strong>19. Upload a cover letter</strong> <em>(File upload, required)</em>
+- Prompt text under the field: <em>"One page is plenty. Tell us why you want to join Sweet City and what makes you a strong fit. We read every one."</em></p>
+<h2 id="section-2b-experience-fit-scored-by-hubspot">Section 2B — Experience &amp; Fit (Scored by HubSpot)</h2>
+<blockquote>
+<p><strong>Automation rule:</strong> Each answer below contributes points to a custom property called <code>Applicant Score</code>. When the score crosses the threshold (suggested: <strong>20+</strong>), the record is tagged <code>Hot Lead</code>, the hiring manager gets an internal alert, and the contact moves to the "Review — Priority" stage.</p>
+</blockquote>
+<p><strong>20. How much landscape maintenance or outdoor labor experience do you have?</strong> <em>(Dropdown, required)</em>
+- None [0]
+- Less than 1 year [3]
+- 1–2 years [6]
+- 3–5 years [9]
+- 5+ years [12]</p>
+<p><strong>21. Have you worked on commercial properties (HOAs, office parks, retail centers) or in production-based crew environments?</strong> <em>(Yes / No)</em> — Yes [5], No [0]</p>
+<p><strong>22. If yes, briefly describe the type of work and where.</strong> <em>(Multi-line text, optional)</em> — flagged for manual review, not auto-scored.</p>
+<p><strong>23. Which tasks have you performed on the job? (Check all that apply)</strong> <em>(Checkbox group — 1 point each unless noted)</em>
+- Mowing — push / walk-behind [1]
+- Mowing — zero-turn [3]
+- String trimming [1]
+- Edging [1]
+- Blowing / clean-up [1]
+- Pruning / hedge trimming [2]
+- Mulch / bed maintenance [2]
+- Weed control / spraying [2]
+- Irrigation troubleshooting [2]
+- Plant identification [2]</p>
+<p><strong>24. How much experience do you have operating a zero-turn mower?</strong> <em>(Dropdown)</em>
+- None [0] / A little — supervised [2] / One full season [4] / Two or more seasons [6]</p>
+<p><strong>25. In landscape maintenance, crews are given a time budget for each property. How do you feel about working to a clock?</strong> <em>(Multi-line text)</em> — manual review for production mindset.</p>
+<p><strong>26. Are you bilingual in English and Spanish?</strong> <em>(Dropdown)</em>
+- English only [0] / Spanish only [1] / Both — conversational [3] / Both — fluent [5]</p>
+<p><strong>27. Do you want to grow into a Crew Leader role over the next 1–2 seasons?</strong> <em>(Dropdown)</em>
+- Yes, that's a goal [5] / Maybe [2] / Not interested [0]</p>
+<p><strong>28. We hire people who are hungry, humble, and team-focused. In 2–3 sentences, tell us about a time you lived one of those values at work.</strong> <em>(Multi-line text)</em> — manual review, 0/3/6 rubric.</p>
+<h2 id="section-2c-logistics-consent">Section 2C — Logistics &amp; Consent</h2>
+<p><strong>29. What hourly wage are you looking for to start?</strong> <em>(Single-line text)</em>
+<strong>30. Earliest start date?</strong> <em>(Date picker)</em>
+<strong>31. Can you provide two work references if we move forward?</strong> <em>(Yes / No)</em>
+<strong>32. Certification checkbox (required):</strong> <em>"I certify that all information provided is true and complete to the best of my knowledge."</em>
+<strong>33. Consent checkbox (required):</strong> <em>"I understand employment is contingent on passing a pre-employment drug screen and background check."</em></p>
+<hr />
+<h1 id="hubspot-implementation-plan">HubSpot Implementation Plan</h1>
+<h2 id="custom-contact-properties-to-create-first">Custom Contact Properties to Create First</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Application Status</code></td>
+<td>Dropdown</td>
+<td>New, Screener Passed, Application Submitted, Hot Lead, Review, Phone Screen, Interview, Offer, Hired, Disqualified</td>
+</tr>
+<tr>
+<td><code>DQ Reason</code></td>
+<td>Dropdown</td>
+<td>Which knockout question failed — lets you see disqualification patterns without opening records</td>
+</tr>
+<tr>
+<td><code>Applicant Score</code></td>
+<td>Number</td>
+<td>Auto-calculated from Stage 2 answers</td>
+</tr>
+<tr>
+<td><code>Hot Lead</code></td>
+<td>Single checkbox</td>
+<td>Flips true when score ≥ threshold</td>
+</tr>
+<tr>
+<td><code>Equipment Checklist</code></td>
+<td>Multi-checkbox</td>
+<td>Mirrors Q23 for easy crew balancing</td>
+</tr>
+<tr>
+<td><code>Spanish Proficiency</code></td>
+<td>Dropdown</td>
+<td>Mirrors Q26</td>
+</tr>
+<tr>
+<td><code>Zero-Turn Experience</code></td>
+<td>Dropdown</td>
+<td>Mirrors Q24</td>
+</tr>
+<tr>
+<td><code>Wage Expectation</code></td>
+<td>Single-line text</td>
+<td>Mirrors Q29</td>
+</tr>
+<tr>
+<td><code>Start Date — Earliest</code></td>
+<td>Date</td>
+<td>Mirrors Q30</td>
+</tr>
+<tr>
+<td><code>Crew Leader Track</code></td>
+<td>Dropdown</td>
+<td>Mirrors Q27 — useful pipeline data</td>
+</tr>
+</tbody>
+</table>
+<h2 id="workflows-to-build">Workflows to Build</h2>
+<p><strong>Workflow 1 — Screener Knockout</strong>
+- <strong>Trigger:</strong> Contact submits Stage 1 form.
+- <strong>Logic:</strong> If-then branches on questions 8–17. Any "No" → set <code>Application Status = Disqualified</code>, set <code>DQ Reason</code>, enroll in rejection email, exit workflow.
+- <strong>If all pass:</strong> set <code>Application Status = Screener Passed</code>, enroll in "Invite to Full Application" email.</p>
+<p><strong>Workflow 2 — Application Scoring</strong>
+- <strong>Trigger:</strong> Contact submits Stage 2 form.
+- <strong>Logic:</strong> Use the "Set property value" action with calculated math based on Q20–Q27 answers to populate <code>Applicant Score</code>. (HubSpot doesn't have a great native calculator inside workflows — use the "Calculated Property" feature on the contact record instead, with a formula that references the raw answer properties.)
+- <strong>Branch on score:</strong>
+  - <code>Applicant Score</code> ≥ 20 → set <code>Hot Lead = true</code>, set <code>Application Status = Hot Lead</code>, send internal notification email to hiring manager, create a task for a phone screen.
+  - <code>Applicant Score</code> &lt; 20 → set <code>Application Status = Review</code>, create a lower-priority task for weekly batch review.</p>
+<p><strong>Workflow 3 — Application Reminder</strong>
+- <strong>Trigger:</strong> Contact has <code>Application Status = Screener Passed</code> AND hasn't submitted the full application within 48 hours.
+- <strong>Action:</strong> Send a one-time reminder email with the application link.</p>
+<p><strong>Workflow 4 — Stale Applicant Cleanup</strong>
+- <strong>Trigger:</strong> <code>Application Status = Screener Passed</code> for 10+ days with no Stage 2 submission.
+- <strong>Action:</strong> Move to <code>Disqualified</code> with <code>DQ Reason = Did not complete application</code>.</p>
+<h2 id="scoring-threshold-tuning">Scoring Threshold Tuning</h2>
+<p>Start at <strong>20 points</strong> for Hot Lead. After 2–3 weeks of real applicants, pull the data:
+- If fewer than 10% of applicants are hitting Hot Lead → lower the threshold.
+- If more than 40% are hitting Hot Lead → raise it or tighten the rubric on manual-review questions.</p>
+<h2 id="emails-to-draft-separate-deliverable-if-you-want">Emails to Draft (separate deliverable if you want)</h2>
+<ol>
+<li>Screener confirmation + full application invite (sent to passers)</li>
+<li>Polite rejection (sent to screener-DQ'd applicants)</li>
+<li>Application submission confirmation</li>
+<li>Internal Hot Lead alert to hiring manager</li>
+<li>Application reminder (48-hour nudge)</li>
+</ol>
+<hr />
+<h2 id="quick-summary-of-what-automation-handles-for-you">Quick Summary of What Automation Handles For You</h2>
+<ul>
+<li><strong>Removes poor-quality candidates automatically</strong> — anyone failing a required qualification never reaches the hiring manager's inbox and is politely declined by email.</li>
+<li><strong>Highlights top candidates automatically</strong> — scoring surfaces applicants who hit multiple preferred qualifications (commercial experience, zero-turn hours, bilingual, crew leader ambition, etc.) with a <code>Hot Lead</code> flag and an instant alert.</li>
+<li><strong>Prevents ghost applicants from clogging the pipeline</strong> — reminder + cleanup workflows close out stale records on their own.</li>
+<li><strong>Gives you reporting for free</strong> — <code>DQ Reason</code> and <code>Applicant Score</code> make it easy to see where candidates fall off and whether your sourcing channels are sending the right profile.</li>
+</ul>
+  </div>
+</body>
+</html>
